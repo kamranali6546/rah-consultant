@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAH Consultants | Premier Engineering & Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Libre+Barcode+39+Text&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              mono: ['Space Mono', 'monospace'],
+              typewriter: ['Courier Prime', 'monospace'],
+              barcode: ['"Libre Barcode 39 Text"', 'cursive'],
+            },
+            colors: {
+              primary: {
+                50: '#f0fdf4',
+                100: '#dcfce7',
+                500: '#103A32', // RAH Dark Green
+                800: '#064e3b',
+                900: '#022c22', 
+                950: '#051a15', // Deepest Green/Black for Dark Mode
+              },
+              accent: {
+                400: '#a3e635',
+                500: '#84BD00', // RAH Lime Green
+                600: '#65a30d',
+              },
+              slate: {
+                850: '#15202b',
+                900: '#0f172a',
+                950: '#020617',
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in-right': 'fadeInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in-left': 'fadeInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in': 'fadeIn 1.5s ease-out forwards',
+              'slow-zoom': 'slowZoom 20s ease-in-out infinite alternate',
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-soft': 'pulseSoft 4s infinite',
+              'drift-cloud': 'drift 60s linear infinite',
+              'drift-cloud-reverse': 'driftReverse 70s linear infinite',
+              'radar-ping': 'radarPing 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+              'dash-flow': 'dashFlow 20s linear infinite',
+              'scroll': 'scroll 40s linear infinite',
+              'scroll-reverse': 'scrollReverse 40s linear infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(60px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              fadeInRight: {
+                '0%': { opacity: '0', transform: 'translateX(-40px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              fadeInLeft: {
+                '0%': { opacity: '0', transform: 'translateX(40px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slowZoom: {
+                '0%': { transform: 'scale(1)' },
+                '100%': { transform: 'scale(1.15)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              },
+              pulseSoft: {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0.7' },
+              },
+              drift: {
+                '0%': { transform: 'translateX(-10%)' },
+                '100%': { transform: 'translateX(100%)' },
+              },
+              driftReverse: {
+                '0%': { transform: 'translateX(110%)' },
+                '100%': { transform: 'translateX(-10%)' },
+              },
+              radarPing: {
+                '75%, 100%': { transform: 'scale(2)', opacity: '0' },
+              },
+              dashFlow: {
+                '0%': { strokeDashoffset: '1000' },
+                '100%': { strokeDashoffset: '0' },
+              },
+              scroll: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              scrollReverse: {
+                '0%': { transform: 'translateX(-50%)' },
+                '100%': { transform: 'translateX(0)' },
+              }
+            },
+            backgroundImage: {
+              'technical-grid': "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
+              'runway-pattern': "repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.1) 40px, rgba(255,255,255,0.1) 80px)",
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      ::selection {
+        background-color: #84BD00; /* RAH Lime */
+        color: white;
+      }
+      
+      /* Dark Mode Glass - Made darker for better visibility */
+      .glass-dark {
+        background: rgba(2, 6, 23, 0.98);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      
+      /* Light Mode Glass */
+      .glass-light {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Barcode Font Fix */
+      .font-barcode {
+        font-family: 'Libre Barcode 39 Text', cursive;
+        font-size: 2.5rem;
+        line-height: 1;
+      }
+
+      .perforated-left {
+        border-left: 2px dashed #94a3b8;
+        position: relative;
+      }
+      .perforated-left::before, .perforated-left::after {
+        content: '';
+        position: absolute;
+        left: -10px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        transition: background-color 0.3s ease;
+      }
+      
+      .dark .perforated-left::before, .dark .perforated-left::after {
+        background-color: #051a15; /* Dark bg match */
+      }
+      
+      .light .perforated-left::before, .light .perforated-left::after {
+        background-color: #f8fafc; /* Light bg match */
+      }
+
+      .perforated-left::before { top: -10px; }
+      .perforated-left::after { bottom: -10px; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-50 dark:bg-primary-950 text-slate-800 dark:text-slate-200 antialiased font-sans transition-colors duration-500">
+    <div id="root"></div>
+  </body>
+</html>
